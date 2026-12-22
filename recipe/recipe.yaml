@@ -1,0 +1,58 @@
+schema_version: 1
+
+context:
+  name: multi_json
+  version: "1.21.2"
+  ruby_min: "3.3"
+
+package:
+  name: rb-multi_json
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 245531eaf54bdba57aba515ff08b4503505c5e09911daa89c5a561e2f85bea8e
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/multi_json.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r multi_json -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r multi_json -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/multi_json
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.md
+  summary: A common interface to multiple JSON libraries, including Oj, Yajl, the JSON gem (with C-extensions), the pure-Ruby JSON gem, NSJSONSerialization, gson.rb, JrJackson, and OkJson.
+  documentation: https://www.rubydoc.info/gems/multi_json
+  repository: https://github.com/intridea/multi_json
+
+extra:
+  recipe-maintainers:
+    - mxr-conda
+    - sodre
+    - jdmarques
+    - conda-forge/ruby
